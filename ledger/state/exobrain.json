@@ -1,0 +1,41 @@
+{
+ "section": "exobrain",
+ "items": {
+  "kpi": "2026-10-29",
+  "milestone:the-ambient-default": "2026-10-29",
+  "milestone:the-silent-prompt": "2026-10-29",
+  "milestone:the-speed-of-thought": "2026-10-29",
+  "milestone:total-recall": "2026-10-29",
+  "milestone:the-write-path": "2026-10-29",
+  "challenge:the-cognitive-bottleneck": "2026-10-29",
+  "challenge:always-on-intelligence": "2026-10-29",
+  "challenge:great-io-ux": "2026-10-29",
+  "challenge:social-license": "2026-10-29",
+  "challenge:deskilling-and-agency": "2026-10-29",
+  "beyond": "2026-10-29"
+ },
+ "runs": [
+  {
+   "run": "20261029T231204Z",
+   "since": "2019-01-01",
+   "until": "2026-10-29",
+   "items": [
+    "kpi",
+    "milestone:the-ambient-default",
+    "milestone:the-silent-prompt",
+    "milestone:the-speed-of-thought",
+    "milestone:total-recall",
+    "milestone:the-write-path",
+    "challenge:the-cognitive-bottleneck",
+    "challenge:always-on-intelligence",
+    "challenge:great-io-ux",
+    "challenge:social-license",
+    "challenge:deskilling-and-agency",
+    "beyond"
+   ],
+   "staged_events": 197,
+   "spec_commit": "810f5c6a4ed5877f4cb63b99a8ef4b0820bd3de2",
+   "pi": "1.4.0"
+  }
+ ]
+}
