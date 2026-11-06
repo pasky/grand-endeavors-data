@@ -128,9 +128,14 @@ def main() -> None:
 
     print("\n== 2. The ECI -> METR 80% calibration on each vintage (log2 METR minutes = a + b ECI)")
     fe = max(m["value"] for m in new)
+    with open(os.path.join(HERE, "inputs", "calibration_pairs_2026-10-18.json"), encoding="utf-8") as f:
+        p1018 = json.load(f)["pairs"]   # the first calibration's pairs file (ECI values of 2026-10-18)
+    v1018 = [(q["metr_id"], q["eci_model"], q["eci"], math.log2(q["metr_p80_min"])) for q in p1018]
     cases = [("first calibration (frozen 2026-10-16, ECI of 2026-10-15, 21 pairs)", None, V1_CAL["p80"]),
-             ("same 21 pairs, ECI of 2026-11-03", cal_pairs(metr, old, V1_PAIRS), None),
-             ("2026-11-03 without GPT-5.3 Codex (20 pairs)", cal_pairs(metr, old, rs.CALIBRATION_PAIRS), None),
+             ("its 21 pairs at the ECI of 2026-10-18 (the calibration file)", v1018, None),
+             ("the same without GPT-5.3 Codex (20 pairs, ECI of 2026-10-18)", [p for p in v1018 if p[0] != "gpt_5_3_codex"], None),
+             ("20 pairs, ECI of 2026-11-03 (Codex gone from the file; last frequentist vintage)",
+              cal_pairs(metr, old, rs.CALIBRATION_PAIRS), None),
              ("second calibration: ECI of 2026-11-05 (Bayesian), 20 pairs", cal_pairs(metr, new, rs.CALIBRATION_PAIRS), None)]
     for lab, pts, frozen in cases:
         if pts:
@@ -264,7 +269,9 @@ def main() -> None:
     score = lambda mid, ex=(): st.mean(st.mean(v) for k, v in res[mid].items() if k not in ex)
     safety = ("arithmetic", "latchbio", "fleet")   # cyber, biology, alignment: safety classifiers
     norm = lambda s: s.lower().replace("-", " ").replace(".", " ").strip()
+    alias = {"DeepSeek 4.1 Flash 1017": "DeepSeek V4.1 Flash 1017"}   # GDPx name -> Epoch's
     ev = {norm(m["id"]): m["value"] for m in new}
+    ev.update({norm(g): ev[norm(e)] for g, e in alias.items() if norm(e) in ev})
     rows = []
     for m in gx["models"]:
         rows.append((m["name"], score(m["id"]), score(m["id"], safety), ev.get(norm(m["name"]))))

@@ -68,8 +68,8 @@ drivers:
       10 h for every frontier model (its frontier pass rate 49% 2026-05, 53% 2026-10); not used as a
       pace. Independent evidence over the same months: Terminal-Bench 4.0 (not in ECI; its hour labels
       do not predict failures, so a rate only) 24% -> 65% frontier resolution 2026-05 -> 2026-09, a rate
-      capped well below 100% by broken tasks (Preference Model, 2026-10-19: 41 of 65 tasks grade a rule
-      the instructions never state; on its fixed port Claude Sonnet 5.5 passes 89% vs 63%); UK AISI
+      held down by grading flaws (Preference Model, 2026-10-19: 41 of 65 tasks grade a rule the
+      instructions never state; on its fixed port Claude Sonnet 5.5 passes 89% vs 63%); UK AISI
       cyber 80% horizon doubling 4.7 mo (its 2026-02 estimate; Mythos Preview and GPT-5.5 above that
       trend; aisi.gov.uk 2026-10-17); METR's own trend 128.7 d (50%, 2023-, its YAML); METR's last 80%
       point (3.1 h, 2026-04-07) at 4.2 mo per doubling projects 7.7 h by 2026-09-22 against the 9.000 h

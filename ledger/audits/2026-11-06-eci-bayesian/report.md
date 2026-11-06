@@ -24,8 +24,9 @@ chart reads it). Ledger events: 2026-11-04-epoch-eci-bayesian-method,
 2. **The first calibration no longer matches ECI's scale** (section 2). Over the same 20 pairs the
    line goes from 4.45 ECI points per doubling (2026-11-03) to 4.80 (2026-11-05; R^2 0.971, residual
    sd 0.45 doublings). At today's frontier (GPT-6 Astra, ECI 169.07) the first line gives 11.2 h, the
-   refit 9.0 h: -0.32 doublings, inside the half-doubling band. Codex's departure barely moved the
-   line before that (4.49 with it on the 2026-10-15 file, 4.45 without it on 2026-11-03's).
+   refit 9.0 h: -0.32 doublings, inside the half-doubling band. The flattening is the Bayesian
+   method's: Codex's departure alone had steepened the line (on the 2026-10-18 values, 4.49 with it
+   -> 4.38 without, frontier 11.2 -> 13.0 h), and the frequentist drift to 2026-11-03 left it at 4.45.
 3. **The KPI's pace and status reading hardly change** (section 4). On the second calibration the
    blend is 1.907 h (2026-09-22; the first: 2.130 h), doubling every 2.86 months since 2025-06
    (first half 3.04, second 2.51: still speeding up); software 3.42, remote work 2.55 unchanged.
@@ -47,17 +48,18 @@ chart reads it). Ledger events: 2026-11-04-epoch-eci-bayesian-method,
    frontier rather than outrunning it. This is the answer to the "is Opus 5.5 above trend" question:
    above Anthropic's own old trend, on the all-lab one. The acceleration METR reports is in
    unreleased models; it would reach this KPI as a jump when they are released.
-7. **GDPx agrees with ECI's ranking but cannot feed the KPI** (section 8). On the 16 models both
-   score, Spearman 0.91 (0.98 without cyber, biology and alignment, where safety classifiers cut
-   some models' scores). A model's odds of success double every 7.9 ECI points (5.9 without those
+7. **GDPx agrees with ECI's ranking but cannot feed the KPI** (section 8). On the 17 models both
+   score, Spearman 0.92 (0.98 without cyber, biology and alignment, where safety classifiers cut
+   some models' scores). A model's odds of success double every 8.0 ECI points (5.9 without those
    domains; METR's logistic at the conversion's slope implies 5.5 on a fixed task set). It is one
    snapshot (models released 2026-07..10), has no task lengths in hours, and Epoch does not use it
    (ECI uses GDPval), so it is independent of ECI but gives neither a horizon nor a pace yet. The
    4 models it shares with RLI rank the same on both.
-8. **Terminal-Bench 4.0 is capped** (event 2026-10-19-terminal-bench-4-unstated-rules): 41 of 65
-   reviewed tasks grade rules the instructions never state; on a fixed port Claude Sonnet 5.5 passes
-   89% vs 63%. Its frontier rate (64.85% 2026-09-22) is near that ceiling, so it will flatten
-   whatever the capability.
+8. **Terminal-Bench 4.0 understates capability** (event 2026-10-19-terminal-bench-4-unstated-rules):
+   41 of 65 reviewed tasks grade rules the instructions never state; on a fixed port Claude Sonnet
+   5.5 passes 89% vs 63% on the original. Its frontier rate (64.85% 2026-09-22) is held down by
+   grading flaws (and in places inflated by reward hacking the review also found), so a stall in it
+   is weak evidence of a stall in capability.
 
 ## Decision (owner, 2026-11-06: "prep a comprehensive update")
 
@@ -65,8 +67,10 @@ chart reads it). Ledger events: 2026-11-04-epoch-eci-bayesian-method,
   changed conversion is a new id): horizon-{50,80}-software-eci-v2, horizon-{50,80}-blended-v2,
   horizon-80-gap-swe-marathon-v2, horizon-80-gap-metr-v2 (fitted 2026-11-06, 20 pairs; p80
   -26.127306 + 0.208222 ECI, p50 -24.130195 + 0.211192 ECI). The KPI is horizon-80-blended-v2,
-  required from 2026-W44; the first calibration's ids are retired after 2026-W43 and no longer
+  required from 2026-W44; the first calibration's ids are retired after 2026-W44 and no longer
   collected (their rows stay). The RLI series do not depend on the calibration and keep their ids.
+  (Periods are weeks at the finest, so as-of views of 2026-11-02..05 headline the -v2 KPI before
+  its rows were known; earlier ones show the first calibration's, later ones the -v2 values.)
 - **Task-horizon driver refitted on the -v2 series** (data drivers.yaml): software anchor 9.000 h
   (GPT-6 Astra, ECI 169.07; was 7.930 h, Opus 5.5 at 166.82 on the first calibration and the
   older ECI), software conversion error sd 0.71 = sqrt(0.521^2 + 0.484^2) (was 0.70), software
