@@ -29,7 +29,7 @@ drivers:
                robots-software/rli-automation-by-release, robots-software/metr-80-horizon-by-release,
                robots-software/metr-50-horizon-by-release, robots-software/swe-marathon-h80-by-release,
                robots-software/horizon-80-gap-swe-marathon-v2, robots-software/horizon-80-gap-metr-v2,
-               robots-software/terminal-bench-4-pass-by-release]
+               robots-software/terminal-bench-4-pass-by-release, robots-software/terminal-bench-4-1-pass-by-release]
     window: >-
       software: frontier points from 2024-10-15 to 2026-09-03 (14 points); remote work: all frontier
       points, 2025-06-05 to 2026-09-22 (11 points); long-run (p90): METR's own 80% series 2019-2026.
@@ -66,10 +66,11 @@ drivers:
       conversion 0.21) because the suite cannot resolve the frontier at 80%:
       6 of its 20 tasks are almost always solved by frontier models and 7 almost never, so h80 sits near
       10 h for every frontier model (its frontier pass rate 49% 2026-05, 53% 2026-10); not used as a
-      pace. Independent evidence over the same months: Terminal-Bench 4.0 (not in ECI; its hour labels
-      do not predict failures, so a rate only) 24% -> 65% frontier resolution 2026-05 -> 2026-09, a rate
-      held down by grading flaws (Preference Model, 2026-10-19: 41 of 65 tasks grade a rule the
-      instructions never state; on its fixed port Claude Sonnet 5.5 passes 89% vs 63%); UK AISI
+      pace. Independent evidence over the same months: Terminal-Bench 4.0 / 4.1 (not in ECI; its hour
+      labels do not predict failures, so a rate only) 24% -> 66% frontier resolution 2026-05 -> 2026-09
+      (4.1), a rate held down by grading flaws (Preference Model, 2026-10-19, on 4.0: 41 of 65 tasks
+      grade a rule the instructions never state; on its fixed port Claude Sonnet 5.5 passes 89% vs 63%;
+      4.1's re-grading moved rates by under 3 pp); UK AISI
       cyber 80% horizon doubling 4.7 mo (its 2026-02 estimate; Mythos Preview and GPT-5.5 above that
       trend; aisi.gov.uk 2026-10-17); METR's own trend 128.7 d (50%, 2023-, its YAML); METR's last 80%
       point (3.1 h, 2026-04-07) at 4.2 mo per doubling projects 7.7 h by 2026-09-22 against the 9.000 h
