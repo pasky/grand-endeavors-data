@@ -1,0 +1,494 @@
+{
+ "chart": "horizon_logistics/th1_1",
+ "title": "Success Rate & Logistic Fits: TH1.1 Tasks",
+ "subtitle": "Tasks every model shown was run on. Each point is one human (score, time) point, at the share of the model's runs that reach it, colored by that share. Points are spread to reduce overlap, and opacity shows each point's fit weight. The curve is the model's weighted logistic fit, and the open circle is its 50% time horizon.",
+ "note": "Trimmed copy (2026-11-21): only each panel's title and its 'logistic fits' table kept; the per-task 'task score points' tables are dropped. Source: https://metr.org/blog/2026-11-20-q4-2026-capability-update/ (Appendix B figure data).",
+ "panels": [
+  {
+   "title": "GPT-4o \u00b7 May 2024 \u00b7 50% horizon 8.57m",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-4o",
+       "released": "2024-05-13",
+       "logit_intercept": 1.67275,
+       "logit_slope_per_ln_minute": -0.778623,
+       "horizon_minutes": 8.57061,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3.5 Sonnet (Old) \u00b7 Jun 2024 \u00b7 50% horizon 14.9m",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude 3.5 Sonnet (Old)",
+       "released": "2024-06-20",
+       "logit_intercept": 1.95436,
+       "logit_slope_per_ln_minute": -0.723716,
+       "horizon_minutes": 14.8865,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "o1-preview \u00b7 Sep 2024 \u00b7 50% horizon 24.4m",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "o1-preview",
+       "released": "2024-09-12",
+       "logit_intercept": 2.6215,
+       "logit_slope_per_ln_minute": -0.821131,
+       "horizon_minutes": 24.3505,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3.5 Sonnet (New) \u00b7 Oct 2024 \u00b7 50% horizon 21m",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude 3.5 Sonnet (New)",
+       "released": "2024-10-22",
+       "logit_intercept": 1.95735,
+       "logit_slope_per_ln_minute": -0.643216,
+       "horizon_minutes": 20.9696,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "o1 \u00b7 Dec 2024 \u00b7 50% horizon 58.3m",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "o1",
+       "released": "2024-12-05",
+       "logit_intercept": 3.01748,
+       "logit_slope_per_ln_minute": -0.742141,
+       "horizon_minutes": 58.3179,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3.7 Sonnet \u00b7 Feb 2025 \u00b7 50% horizon 1.46h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude 3.7 Sonnet",
+       "released": "2025-02-24",
+       "logit_intercept": 3.15525,
+       "logit_slope_per_ln_minute": -0.705211,
+       "horizon_minutes": 87.7238,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "o3 \u00b7 Apr 2025 \u00b7 50% horizon 2.18h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "o3",
+       "released": "2025-04-16",
+       "logit_intercept": 5.21001,
+       "logit_slope_per_ln_minute": -1.06875,
+       "horizon_minutes": 130.958,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 4 \u00b7 May 2025 \u00b7 50% horizon 2.65h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 4",
+       "released": "2025-05-22",
+       "logit_intercept": 4.01808,
+       "logit_slope_per_ln_minute": -0.792785,
+       "horizon_minutes": 158.905,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 4.1 \u00b7 Aug 2025 \u00b7 50% horizon 2.87h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 4.1",
+       "released": "2025-08-05",
+       "logit_intercept": 4.59002,
+       "logit_slope_per_ln_minute": -0.8913,
+       "horizon_minutes": 172.397,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5 \u00b7 Aug 2025 \u00b7 50% horizon 5.29h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5",
+       "released": "2025-08-07",
+       "logit_intercept": 4.38728,
+       "logit_slope_per_ln_minute": -0.761757,
+       "horizon_minutes": 317.163,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gemini 3 Pro \u00b7 Nov 2025 \u00b7 50% horizon 6.06h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Gemini 3 Pro",
+       "released": "2025-11-18",
+       "logit_intercept": 4.94816,
+       "logit_slope_per_ln_minute": -0.839272,
+       "horizon_minutes": 363.5,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5.1-Codex-Max \u00b7 Nov 2025 \u00b7 50% horizon 5.27h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5.1-Codex-Max",
+       "released": "2025-11-19",
+       "logit_intercept": 5.36885,
+       "logit_slope_per_ln_minute": -0.932667,
+       "horizon_minutes": 316.223,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 4.5 \u00b7 Nov 2025 \u00b7 50% horizon 8.02h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 4.5",
+       "released": "2025-11-24",
+       "logit_intercept": 4.56384,
+       "logit_slope_per_ln_minute": -0.739004,
+       "horizon_minutes": 480.904,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5.2 \u00b7 Dec 2025 \u00b7 50% horizon 10.53h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5.2",
+       "released": "2025-12-11",
+       "logit_intercept": 5.81317,
+       "logit_slope_per_ln_minute": -0.901449,
+       "horizon_minutes": 631.877,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 4.6 \u00b7 Feb 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 4.6",
+       "released": "2026-02-05",
+       "logit_intercept": 3.26391,
+       "logit_slope_per_ln_minute": -0.420283,
+       "horizon_minutes": 2358.97,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5.3-Codex \u00b7 Feb 2026 \u00b7 50% horizon 13.64h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5.3-Codex",
+       "released": "2026-02-05",
+       "logit_intercept": 3.61443,
+       "logit_slope_per_ln_minute": -0.538894,
+       "horizon_minutes": 818.214,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gemini 3.1 Pro \u00b7 Feb 2026 \u00b7 50% horizon 8.05h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Gemini 3.1 Pro",
+       "released": "2026-02-19",
+       "logit_intercept": 5.83678,
+       "logit_slope_per_ln_minute": -0.944372,
+       "horizon_minutes": 483.277,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5.4 \u00b7 Mar 2026 \u00b7 50% horizon 19.77h",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5.4",
+       "released": "2026-03-05",
+       "logit_intercept": 4.28792,
+       "logit_slope_per_ln_minute": -0.605773,
+       "horizon_minutes": 1186.1,
+       "horizon_within_task_range": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 4.7 \u00b7 Apr 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 4.7",
+       "released": "2026-04-16",
+       "logit_intercept": 3.9014,
+       "logit_slope_per_ln_minute": -0.466588,
+       "horizon_minutes": 4279.33,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5.5 \u00b7 Apr 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5.5",
+       "released": "2026-04-23",
+       "logit_intercept": 3.97954,
+       "logit_slope_per_ln_minute": -0.45604,
+       "horizon_minutes": 6162.86,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 4.8 \u00b7 May 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 4.8",
+       "released": "2026-05-28",
+       "logit_intercept": 3.53451,
+       "logit_slope_per_ln_minute": -0.330698,
+       "horizon_minutes": 43828.1,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fable 5 \u00b7 Jun 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Fable 5",
+       "released": "2026-06-09",
+       "logit_intercept": 4.5914,
+       "logit_slope_per_ln_minute": -0.4533,
+       "horizon_minutes": 25055.3,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-5.6 Sol \u00b7 Jul 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-5.6 Sol",
+       "released": "2026-07-09",
+       "logit_intercept": 4.47091,
+       "logit_slope_per_ln_minute": -0.514123,
+       "horizon_minutes": 5980.0,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 5 \u00b7 Jul 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 5",
+       "released": "2026-07-24",
+       "logit_intercept": 4.70169,
+       "logit_slope_per_ln_minute": -0.461386,
+       "horizon_minutes": 26645.0,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fable 5.1 \u00b7 Sep 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Fable 5.1",
+       "released": "2026-09-01",
+       "logit_intercept": 4.58676,
+       "logit_slope_per_ln_minute": -0.374098,
+       "horizon_minutes": 211258.0,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GPT-6 Astra \u00b7 Sep 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "GPT-6 Astra",
+       "released": "2026-09-03",
+       "logit_intercept": 5.01009,
+       "logit_slope_per_ln_minute": -0.505516,
+       "horizon_minutes": 20147.5,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opus 5.5 \u00b7 Sep 2026 \u00b7 50% horizon beyond the longest task (30h)",
+   "tables": [
+    {
+     "name": "logistic fits",
+     "rows": [
+      {
+       "model": "Claude Opus 5.5",
+       "released": "2026-09-22",
+       "logit_intercept": 4.05125,
+       "logit_slope_per_ln_minute": -0.351393,
+       "horizon_minutes": 101632.0,
+       "horizon_within_task_range": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
