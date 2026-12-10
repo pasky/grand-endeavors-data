@@ -1,14 +1,14 @@
 {
  "section": "rockets",
  "items": {
-  "kpi": "2026-10-18",
-  "milestone:the-deluge": "2026-10-18",
-  "milestone:the-export": "2026-10-18",
-  "milestone:the-homestead": "2026-10-18",
-  "challenge:radiation-shielding": "2026-10-18",
-  "challenge:closed-loop-life-support": "2026-10-18",
-  "challenge:isru-at-scale": "2026-10-18",
-  "beyond": "2026-10-18"
+  "kpi": "2026-12-10",
+  "milestone:the-deluge": "2026-12-10",
+  "milestone:the-export": "2026-12-10",
+  "milestone:the-homestead": "2026-12-10",
+  "challenge:radiation-shielding": "2026-12-10",
+  "challenge:closed-loop-life-support": "2026-12-10",
+  "challenge:isru-at-scale": "2026-12-10",
+  "beyond": "2026-12-10"
  },
  "runs": [
   {
@@ -28,6 +28,24 @@
    "staged_events": 134,
    "spec_commit": "d53e7af948f8c9994609dfd1d1541cb8b57e8a3f",
    "pi": "1.2.0"
+  },
+  {
+   "run": "20261210T015027Z",
+   "since": "per-item",
+   "until": "2026-12-10",
+   "items": [
+    "kpi",
+    "milestone:the-deluge",
+    "milestone:the-export",
+    "milestone:the-homestead",
+    "challenge:radiation-shielding",
+    "challenge:closed-loop-life-support",
+    "challenge:isru-at-scale",
+    "beyond"
+   ],
+   "staged_events": 93,
+   "spec_commit": "b591561bdc085a547589a3fbf108bfeca15c9517",
+   "pi": "1.9.0"
   }
  ]
 }
