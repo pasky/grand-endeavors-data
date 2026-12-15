@@ -1,16 +1,16 @@
 {
  "section": "robots-hardware",
  "items": {
-  "milestone:the-wozniak-test": "2026-12-10",
-  "milestone:the-fukushima-test": "2026-12-10",
-  "milestone:the-blue-collar-shift": "2026-12-10",
-  "milestone:the-dark-line": "2026-12-10",
-  "kpi": "2026-12-10",
-  "beyond": "2026-12-10",
-  "milestone:robotaxi-saturation": "2026-12-10",
-  "challenge:dexterous-manipulation": "2026-12-10",
-  "challenge:generalization": "2026-12-10",
-  "challenge:power-efficiency-cost": "2026-12-10"
+  "milestone:the-wozniak-test": "2026-12-15",
+  "milestone:the-fukushima-test": "2026-12-15",
+  "milestone:the-blue-collar-shift": "2026-12-15",
+  "milestone:the-dark-line": "2026-12-15",
+  "kpi": "2026-12-15",
+  "beyond": "2026-12-15",
+  "milestone:robotaxi-saturation": "2026-12-15",
+  "challenge:dexterous-manipulation": "2026-12-15",
+  "challenge:generalization": "2026-12-15",
+  "challenge:power-efficiency-cost": "2026-12-15"
  },
  "runs": [
   {
@@ -131,6 +131,26 @@
    "staged_events": 126,
    "spec_commit": "b591561bdc085a547589a3fbf108bfeca15c9517",
    "pi": "1.9.0"
+  },
+  {
+   "run": "20261215T160115Z",
+   "since": "per-item",
+   "until": "2026-12-15",
+   "items": [
+    "kpi",
+    "milestone:robotaxi-saturation",
+    "milestone:the-wozniak-test",
+    "milestone:the-fukushima-test",
+    "milestone:the-blue-collar-shift",
+    "milestone:the-dark-line",
+    "challenge:dexterous-manipulation",
+    "challenge:generalization",
+    "challenge:power-efficiency-cost",
+    "beyond"
+   ],
+   "staged_events": 38,
+   "spec_commit": "eca0622e0a981b7f078589d0f664831ae24a5dea",
+   "pi": "1.10.0"
   }
  ]
 }
