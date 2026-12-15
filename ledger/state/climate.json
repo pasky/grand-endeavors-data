@@ -76,16 +76,34 @@
    "staged_events": 201,
    "spec_commit": "b591561bdc085a547589a3fbf108bfeca15c9517",
    "pi": "1.9.0"
+  },
+  {
+   "run": "20261215T160115Z",
+   "since": "per-item",
+   "until": "2026-12-15",
+   "items": [
+    "kpi",
+    "milestone:the-bend",
+    "milestone:the-balance",
+    "milestone:the-ceiling",
+    "challenge:net-zero-transition",
+    "challenge:permanent-removal",
+    "challenge:sunlight-management",
+    "beyond"
+   ],
+   "staged_events": 39,
+   "spec_commit": "eca0622e0a981b7f078589d0f664831ae24a5dea",
+   "pi": "1.10.0"
   }
  ],
  "items": {
-  "kpi": "2026-12-10",
-  "milestone:the-bend": "2026-12-10",
-  "milestone:the-balance": "2026-12-10",
-  "milestone:the-ceiling": "2026-12-10",
-  "challenge:net-zero-transition": "2026-12-10",
-  "challenge:permanent-removal": "2026-12-10",
-  "challenge:sunlight-management": "2026-12-10",
-  "beyond": "2026-12-10"
+  "kpi": "2026-12-15",
+  "milestone:the-bend": "2026-12-15",
+  "milestone:the-balance": "2026-12-15",
+  "milestone:the-ceiling": "2026-12-15",
+  "challenge:net-zero-transition": "2026-12-15",
+  "challenge:permanent-removal": "2026-12-15",
+  "challenge:sunlight-management": "2026-12-15",
+  "beyond": "2026-12-15"
  }
 }
