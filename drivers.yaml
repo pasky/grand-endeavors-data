@@ -44,14 +44,17 @@ drivers:
       20.907 h (software) and 1.540 h (remote work); the current doubling times of the converted series
       (software 3.484 mo, R^2 0.98; remote work 2.378 mo, R^2 0.95; the blend's own fit 2.665 mo, while
       the median of the derived doubling_blended_months is about 2.8 mo because the component windows
-      differ); the conversion errors: software, 0.72 doublings = sqrt(0.552^2 + 0.468^2): the OLS
+      differ); the conversion errors: software, 0.92 doublings = sqrt(0.552^2 + 0.741^2): the OLS
       prediction standard error of a new model's log2 METR 80% horizon at ECI 174.91 (0.552: the 0.46
       residual sd plus the extrapolation beyond the top calibration pair, GPT-5.4 at 157.67 on this
-      vintage) widened for the calibration slope's form beyond METR's TH1.1 data, now measured: METR's
-      2026 suite (TH1.1 + TH2 verifiable, metr-th2v-h80-by-release; 8 models beyond the top pair, to ECI
-      168.35) gives a gap slope of +0.017 +- 0.027 doublings per ECI point against the conversion
-      (measured slope 0.225 vs 0.208), so 0.027 over the 17.24 points from 157.67 to 174.91 (was an
-      assumed 0.043, which would now give 0.92); remote
+      vintage) widened for the calibration slope's form beyond METR's TH1.1 data (assumed, owner
+      decision 2026-10-17: one sd of 0.043 doublings per ECI point over the 17.24 points from 157.67 to
+      174.91, i.e. a frontier slope of about 0.17-0.25 against the fitted 0.208; measured slopes on other
+      suites scatter around it, 2026-10-17, on the earlier ECI method: SWE-bench Verified 0.12,
+      Terminal-Bench 2.0 by the overall-score method 0.21 at ECI >= 155, RLI 0.29, Epoch's launch rule of
+      thumb 0.20; METR's 2026 suite, 8 models beyond the top pair to ECI 168.35, measures 0.225 +- 0.027,
+      inside that spread: estimated on one suite over 8 points, it would narrow the allowance to 0.027
+      and the error to 0.72, an owner decision not taken here); remote
       work, METR's logistic slope measured on its 26 models (ln 4 / log2(h50 / h80): p10 0.50, median
       0.59, p90 0.69) moves today's 80% level by -0.84 / +0.55 doublings against the 0.6 used. Assumed:
       the pace spread, a split lognormal whose median is the current fit and whose p90 is METR's
@@ -83,7 +86,7 @@ drivers:
       suite 3.61 mo (50%, 95% CI 2.08-4.94); ECI is fitted with METR among its inputs, but an ECI refit
       without METR moved the first calibration's slope only 0.2226 -> 0.2207 (on the earlier ECI
       method). Lab effects at 80% are recorded, not applied (Anthropic +0.04 +- 0.17, OpenAI -0.05 +-
-      0.15 doublings off the line). Acceleration: METR (2026-11-05) and Anthropic (2026-12-10: 2.17x,
+      0.15 doublings off the line). Acceleration (fit.py section 4): METR (2026-11-05) and Anthropic (2026-12-10: 2.17x,
       95% CI 1.74-2.67) report Anthropic's internal index (AECI, with internal models dated by internal
       availability) speeding up since 2025-10; the released ECI frontier shows none (18.5 -> 18.4 points
       per year before / after 2025-10-07, ECI of 2026-12-15; Anthropic's released models 13.8 -> 20.6,
@@ -92,7 +95,8 @@ drivers:
       ledger/audits/2026-11-06-eci-bayesian, 2026-11-21-metr-q4-update). The tripwire re-opens this fit
       when two measured gap series sit more than one doubling off the conversion on the same side for
       two consecutive months (SWE-Marathon reports at the frontier, METR's 2026 suite until its models
-      leave the frontier window and again at its next update; METR's TH1.1 gap ends 2026-05). The
+      leave the frontier window and again at its next update; METR's TH1.1 gap, which shares models and
+      tasks with it and so is not an independent second series, ends 2026-05). The
       50% horizons are derived by the frontier ratios (software 5.722 from the two ECI calibrations;
       remote 4.96 from slope 0.6) for milestones that need a single success. Mapping task horizons onto
       a milestone is each milestone's own assumption (step 3), not part of this driver.
@@ -106,7 +110,7 @@ drivers:
       h80_software_h: {dist: fixed, value: 20.907, label: "converted from measured ECI (horizon-80-software-eci-v2 in force 2026-12-11)"}
       h80_remote_h: {dist: fixed, value: 1.540, label: "converted from the measured RLI rate (horizon-80-remote-rli in force 2026-12-11)"}
       anchor_year: {dist: fixed, value: 2026.944, label: "measured (2026-12-11 as a decimal year)"}
-      software_conversion_doublings: {dist: normal, p50: 0, sd: 0.72, label: "measured calibration prediction error at the frontier ECI (0.552) plus a slope-form allowance measured on METR's 2026 suite (0.468)"}
+      software_conversion_doublings: {dist: normal, p50: 0, sd: 0.92, label: "measured calibration prediction error at the frontier ECI (0.552) plus an assumed slope-form allowance (0.741)"}
       remote_conversion_doublings: {dist: normal, p10: -0.84, p50: 0, p90: 0.55, label: "measured (METR slope spread), transfer to RLI assumed"}
       doubling_software_months: {dist: lognormal, p10: 2.56, p50: 3.484, p90: 6.365, label: "p50 and p90 measured fits, spread assumed"}
       doubling_remote_months: {dist: lognormal, p10: 1.74, p50: 2.378, p90: 6.365, couple: doubling_software_months, label: "p50 measured, p90 assumed (the long-run software rate), spread assumed"}

@@ -61,7 +61,7 @@ def main() -> None:
     print(f"  software {at(sw, ANCHOR)}, remote work {at(rw, ANCHOR)}, blend {at(bl, ANCHOR)}")
 
     print("\n== 2. Doubling times (the driver's fit)")
-    for lab, s, lo in (("software", sw, SW_FROM), ("remote work", rw, rw[0][0] if False else "2025-06-05"),
+    for lab, s, lo in (("software", sw, SW_FROM), ("remote work", rw, "2025-06-05"),
                        ("blend", bl, "2025-06-05")):
         pts = [(yr(a), math.log2(v)) for a, v in s if lo <= a <= ANCHOR]
         _, b, r2, *_ = ols(pts)
@@ -114,6 +114,20 @@ def main() -> None:
               f"total sqrt({se:.3f}^2 + {allow:.3f}^2) = {math.hypot(se, allow):.3f} doublings")
     r50 = 2 ** (rs.ECI_CAL["p50"][0] - A + (rs.ECI_CAL["p50"][1] - B) * front)
     print(f"  50/80 ratio of the two calibrations at ECI {front:.2f}: {r50:.3f}")
+
+    print("\n== 4. The released ECI frontier before / after 2025-10-07 (ECI points per year, this vintage)")
+    with open(os.path.join(HERE, "inputs", "eci_scores_2026-12-15.csv"), encoding="utf-8-sig") as f:
+        allm = [(r["date"], float(r["eci"]), r["Organization"]) for r in csv.DictReader(f) if r["eci"].strip() and r["date"].strip()]
+    for lab, sel in (("all labs", lambda o: True), ("Anthropic", lambda o: "Anthropic" in o), ("OpenAI", lambda o: "OpenAI" in o)):
+        steps, best = [], -1.0
+        for d, e, o in sorted(m for m in allm if sel(m[2])):
+            if e > best:
+                best = e
+                steps.append((d, e))
+        pre = [(yr(d), e) for d, e in steps if "2024-03-01" <= d < "2025-10-07"]
+        post = [(yr(d), e) for d, e in steps if d >= "2025-10-07"]
+        b1, b2 = ols(pre)[1], ols(post)[1]
+        print(f"  {lab:10s} before {b1:5.1f} (n={len(pre)})  after {b2:5.1f} (n={len(post)})  ratio {b2 / b1:.2f}")
 
 
 if __name__ == "__main__":

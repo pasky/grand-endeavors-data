@@ -13,3 +13,8 @@
   slope-form allowance, assumed (2026-10-17): 0.043 x 17.24 points = 0.741; total sqrt(0.552^2 + 0.741^2) = 0.924 doublings
   slope-form allowance, measured beyond the range (METR 2026 suite): 0.027 x 17.24 points = 0.468; total sqrt(0.552^2 + 0.468^2) = 0.723 doublings
   50/80 ratio of the two calibrations at ECI 174.91: 5.722
+
+== 4. The released ECI frontier before / after 2025-10-07 (ECI points per year, this vintage)
+  all labs   before  18.5 (n=11)  after  18.4 (n=13)  ratio 0.99
+  Anthropic  before  13.8 (n=7)  after  20.6 (n=9)  ratio 1.49
+  OpenAI     before  18.5 (n=9)  after  17.8 (n=10)  ratio 0.96
