@@ -89,10 +89,13 @@ drivers:
       capability index over public models (2026-11-20), so the pace spread is not moved (its p10 is
       1.36x the median pace, below a 2x acceleration; data ledger/audits/2026-11-06-eci-bayesian,
       2026-11-21-metr-q4-update). The tripwire re-opens this fit when two measured gap series sit more
-      than one doubling off the conversion on the same side for two consecutive months (SWE-Marathon
-      reports at the frontier, METR's 2026 suite until its models leave the frontier window and again
-      at its next update; METR's TH1.1 gap, which shares models and tasks with it and so is not an
-      independent second series, ends 2026-03). The
+      than one doubling off the conversion on the same side for two consecutive months. Both METR gap
+      series are in the calibration now (near 0 by construction), so until METR's next update only
+      SWE-Marathon is a real check and the tripwire can hardly fire; each METR update's gap before it
+      enters the fit is recorded in that update's audit (TODO.md). METR's TH1.1 gap ends 2026-03. The
+      software conversion error counts the fit's scatter and the extrapolation, not the choice of
+      hours: the TH1.1 file's level (METR's new fits on TH1.1 alone run ~0.5 doublings longer, its
+      2026 suite 0.08 shorter) is the KPI's definition of a METR-equivalent hour, not an uncertainty. The
       50% horizons are derived by the frontier ratios (software 5.698 from the two ECI calibrations;
       remote 4.96 from slope 0.6) for milestones that need a single success. Mapping task horizons onto
       a milestone is each milestone's own assumption (step 3), not part of this driver.
