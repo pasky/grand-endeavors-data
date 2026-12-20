@@ -1,0 +1,19 @@
+== 1. Calibrations at the frontier ECI 174.70 (80% horizon, hours)
+  p80 joint: a -25.720079 b 0.205392 (4.869 ECI per doubling), 2026-suite level -0.078, R^2 0.980, residual sd 0.421, top ECI 169.14, 20 + 15 points; at the frontier 19.09 h, prediction se 0.481
+     TH1.1 file alone on this ECI: b 0.207424, 20.02 h, se 0.555; the second calibration (frozen 2026-11-06): 20.28 h (-0.09 doublings joint vs second)
+     frozen ECI_CAL p80: (-25.720079, 0.205392)
+  p50 joint: a -23.698651 b 0.208191 (4.803 ECI per doubling), 2026-suite level -0.146, R^2 0.982, residual sd 0.398, top ECI 169.14, 20 + 15 points; at the frontier 108.79 h, prediction se 0.454
+     TH1.1 file alone on this ECI: b 0.210334, 114.38 h, se 0.493; the second calibration (frozen 2026-11-06): 116.01 h (-0.09 doublings joint vs second)
+     frozen ECI_CAL p50: (-23.698651, 0.208191)
+
+== 2. Residuals of the joint p80 fit, by suite and lab (doublings)
+  TH1.1 file: Anthropic +0.05 +- 0.18 (8); Google DeepMind +0.09 (2); OpenAI -0.05 +- 0.15 (10)
+  2026 suite: Anthropic +0.04 +- 0.12 (8); OpenAI -0.05 +- 0.15 (7)
+
+== 3. The task-horizon driver's inputs (anchors in force 2026-12-11, decimal year 2026.944)
+  software ('2026-12-11', 19.094), remote work ('2026-11-09', 1.54), blend ('2026-12-11', 5.422)
+  software     2024-10-15..2026-12-11: 3.502 months per doubling, R^2 0.984, n=17; p10 2.57
+  remote work  2025-06-05..2026-12-11: 2.380 months per doubling, R^2 0.954, n=12; p10 1.75
+  blend        2025-06-05..2026-12-11: 2.665 months per doubling, R^2 0.980, n=20; p10 1.95
+  software conversion error: sqrt(0.481^2 + (0.043 x 5.56 = 0.239)^2) = 0.537 doublings (the prediction se of the joint fit at ECI 174.70, plus the assumed slope allowance beyond METR's data, which now reach ECI 169.14)
+  50/80 ratio of the two calibrations at ECI 174.70: 5.698
