@@ -2,17 +2,17 @@
  "section": "exobrain",
  "items": {
   "kpi": "2026-12-20",
-  "milestone:the-ambient-default": "2026-10-29",
-  "milestone:the-silent-prompt": "2026-10-29",
-  "milestone:the-speed-of-thought": "2026-10-29",
-  "milestone:total-recall": "2026-10-29",
-  "milestone:the-write-path": "2026-10-29",
-  "challenge:the-cognitive-bottleneck": "2026-10-29",
-  "challenge:always-on-intelligence": "2026-10-29",
-  "challenge:great-io-ux": "2026-10-29",
-  "challenge:social-license": "2026-10-29",
-  "challenge:deskilling-and-agency": "2026-10-29",
-  "beyond": "2026-10-29"
+  "milestone:the-ambient-default": "2026-12-20",
+  "milestone:the-silent-prompt": "2026-12-20",
+  "milestone:the-speed-of-thought": "2026-12-20",
+  "milestone:total-recall": "2026-12-20",
+  "milestone:the-write-path": "2026-12-20",
+  "challenge:the-cognitive-bottleneck": "2026-12-20",
+  "challenge:always-on-intelligence": "2026-12-20",
+  "challenge:great-io-ux": "2026-12-20",
+  "challenge:social-license": "2026-12-20",
+  "challenge:deskilling-and-agency": "2026-12-20",
+  "beyond": "2026-12-20"
  },
  "runs": [
   {
@@ -46,6 +46,27 @@
    ],
    "staged_events": 3,
    "spec_commit": "8ff052422b40c3d49c704fed9909f183f1f7d6e4",
+   "pi": "1.10.0"
+  },
+  {
+   "run": "20261220T221144Z",
+   "since": "2026-10-26",
+   "until": "2026-12-20",
+   "items": [
+    "milestone:the-ambient-default",
+    "milestone:the-silent-prompt",
+    "milestone:the-speed-of-thought",
+    "milestone:total-recall",
+    "milestone:the-write-path",
+    "challenge:the-cognitive-bottleneck",
+    "challenge:always-on-intelligence",
+    "challenge:great-io-ux",
+    "challenge:social-license",
+    "challenge:deskilling-and-agency",
+    "beyond"
+   ],
+   "staged_events": 71,
+   "spec_commit": "b90d46634089a632c20634909535469446dfda9a",
    "pi": "1.10.0"
   }
  ]
