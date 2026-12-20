@@ -1,7 +1,7 @@
 {
  "section": "exobrain",
  "items": {
-  "kpi": "2026-10-29",
+  "kpi": "2026-12-20",
   "milestone:the-ambient-default": "2026-10-29",
   "milestone:the-silent-prompt": "2026-10-29",
   "milestone:the-speed-of-thought": "2026-10-29",
@@ -36,6 +36,17 @@
    "staged_events": 197,
    "spec_commit": "810f5c6a4ed5877f4cb63b99a8ef4b0820bd3de2",
    "pi": "1.4.0"
+  },
+  {
+   "run": "20261220T220118Z",
+   "since": "2019-01-01",
+   "until": "2026-12-20",
+   "items": [
+    "kpi"
+   ],
+   "staged_events": 3,
+   "spec_commit": "8ff052422b40c3d49c704fed9909f183f1f7d6e4",
+   "pi": "1.10.0"
   }
  ]
 }
