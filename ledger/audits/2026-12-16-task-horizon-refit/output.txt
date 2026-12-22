@@ -1,0 +1,20 @@
+== 1. Anchors (in force on 2026-12-11, decimal year 2026.944)
+  software ('2026-12-11', 20.907), remote work ('2026-11-09', 1.54), blend ('2026-12-11', 5.674)
+
+== 2. Doubling times (the driver's fit)
+  software     2024-10-15..2026-12-11: 3.484 months per doubling, R^2 0.983, n=17; p10 2.56
+  remote work  2025-06-05..2026-12-11: 2.378 months per doubling, R^2 0.953, n=12; p10 1.74
+  blend        2025-06-05..2026-12-11: 2.665 months per doubling, R^2 0.979, n=20; p10 1.95
+
+== 3. The software conversion error at the frontier ECI
+  calibration pairs on this vintage: 20, slope 0.208304 (frozen 0.208222), residual sd 0.456, top pair 157.67; frontier ECI 174.91: prediction se 0.552 doublings
+  METR TH1.1 + TH2 verifiable, all (15 models, to ECI 168.35): gap mean -0.08 (sd 0.37); gap slope -0.003 +- 0.009 doublings per ECI point = measured slope 0.205 against the conversion's 0.208
+  METR TH1.1 + TH2 verifiable, beyond 157.67 (8 models, to ECI 168.35): gap mean -0.10 (sd 0.24); gap slope +0.017 +- 0.027 doublings per ECI point = measured slope 0.225 against the conversion's 0.208
+  slope-form allowance, assumed (2026-10-17): 0.043 x 17.24 points = 0.741; total sqrt(0.552^2 + 0.741^2) = 0.924 doublings
+  slope-form allowance, measured beyond the range (METR 2026 suite): 0.027 x 17.24 points = 0.468; total sqrt(0.552^2 + 0.468^2) = 0.723 doublings
+  50/80 ratio of the two calibrations at ECI 174.91: 5.722
+
+== 4. The released ECI frontier before / after 2025-10-07 (ECI points per year, this vintage)
+  all labs   before  18.5 (n=11)  after  18.4 (n=13)  ratio 0.99
+  Anthropic  before  13.8 (n=7)  after  20.6 (n=9)  ratio 1.49
+  OpenAI     before  18.5 (n=9)  after  17.8 (n=10)  ratio 0.96

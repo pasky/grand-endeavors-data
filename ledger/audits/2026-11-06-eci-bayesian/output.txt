@@ -1,0 +1,127 @@
+== 1. What the Bayesian method moved (eci_scores 2026-11-03 -> 2026-11-05)
+  models: 271 -> 253, 252 in both; dropped: ['Baichuan1-7B', 'Claude 2.1', 'Command R+', 'DeepSeek Coder 1.3B', 'GPT-5.5 Instant', 'Gemini 1.0 Pro', 'Gemma 3 12B', 'Gemma 3 4B', 'Magistral Small 1.0', 'MiniMax-M2.5', 'MiniMax-M2.7', 'Ministral 3B', 'Mistral 7B v0.3', 'Mistral Large 2 (Nov 2024)', 'Mistral Small 3.1', 'Qwen2.5-7B', 'Qwen3.7 Flash', 'Yi-34B', 'stablelm-tuned-alpha-7b']
+  below 125 (weaker than GPT-4)    n= 76  mean shift -11.54  range -33.21 ..  -0.50
+  125-160                          n=161  mean shift  -0.16  range  -3.91 ..  +4.07
+  160 and above                    n= 15  mean shift  +0.24  range  -0.50 ..  +1.17
+  calibration pairs (METR TH1.1 x ECI):
+    GPT-4 (Mar 2023)                    125.73 ->  121.87 (-3.86)
+    GPT-4 Turbo (Nov 2023)              126.41 ->  124.85 (-1.56)
+    Claude 3 Opus                       126.88 ->  125.63 (-1.25)
+    GPT-4 Turbo (Apr 2024)              127.25 ->  125.84 (-1.41)
+    GPT-4o (May 2024)                   128.99 ->  128.23 (-0.76)
+    Claude 3.5 Sonnet                   130.00 ->  130.00 (+0.00)
+    o1-preview                          134.59 ->  133.86 (-0.73)
+    Claude 3.5 Sonnet (October 2024)    133.40 ->  133.42 (+0.02)
+    o1                                  141.82 ->  141.16 (-0.66)
+    Claude 3.7 Sonnet                   141.03 ->  140.99 (-0.04)
+    o3                                  146.86 ->  146.99 (+0.13)
+    Claude Opus 4                       142.42 ->  142.83 (+0.41)
+    Claude Opus 4.1                     143.93 ->  144.74 (+0.81)
+    GPT-5                               150.00 ->  150.00 (+0.00)
+    Gemini 3 Pro                        153.22 ->  152.88 (-0.34)
+    Claude Opus 4.5                     150.20 ->  151.82 (+1.62)
+    GPT-5.2                             153.83 ->  154.42 (+0.59)
+    Claude Opus 4.6                     155.85 ->  156.30 (+0.45)
+    Gemini 3.1 Pro                      155.24 ->  156.24 (+1.00)
+    GPT-5.4                             157.14 ->  157.82 (+0.68)
+    GPT-5.3 Codex                          nan -> (not in the file)
+  frontier models: GPT-6 Astra 169.06 -> 169.07, GPT-6.1 Sol 167.82 -> 168.94, Claude Opus 5.5 168.40 -> 168.36, GPT-6.1 Terra 168.11 -> 167.82, Claude Fable 5.1 166.36 -> 166.90, Gemini 4 Argon 166.07 -> 166.45, Claude Sonnet 5.5 166.74 -> 166.24, Claude Opus 5 164.47 -> 164.45
+
+== 2. The ECI -> METR 80% calibration on each vintage (log2 METR minutes = a + b ECI)
+  first calibration (frozen 2026-10-16, ECI of 2026-10-15, 21 pairs)
+    a -28.242299 b 0.222614 = 4.492 ECI points per doubling; 80% horizon at ECI 169.07 (today's frontier): 11.22 h
+  its 21 pairs at the ECI of 2026-10-18 (the calibration file)
+    a -28.242299 b 0.222614 = 4.492 ECI points per doubling, R^2 0.966, resid sd 0.49, top pair 156.76, pred se at 169.07: 0.562; 80% horizon at ECI 169.07 (today's frontier): 11.22 h
+  the same without GPT-5.3 Codex (20 pairs, ECI of 2026-10-18)
+    a -29.028325 b 0.228493 = 4.376 ECI points per doubling, R^2 0.971, resid sd 0.45, top pair 156.72, pred se at 169.07: 0.527; 80% horizon at ECI 169.07 (today's frontier): 12.96 h
+  20 pairs, ECI of 2026-11-03 (Codex gone from the file; last frequentist vintage)
+    a -28.482979 b 0.224539 = 4.454 ECI points per doubling, R^2 0.968, resid sd 0.47, top pair 157.14, pred se at 169.07: 0.555; 80% horizon at ECI 169.07 (today's frontier): 11.90 h
+  second calibration: ECI of 2026-11-05 (Bayesian), 20 pairs
+    a -26.127306 b 0.208222 = 4.803 ECI points per doubling, R^2 0.971, resid sd 0.45, top pair 157.82, pred se at 169.07: 0.521; 80% horizon at ECI 169.07 (today's frontier): 9.00 h
+  collector constants (ECI_CAL p80): (-26.127306, 0.208222) -> 9.000 h; v1 on the same ECI: 11.221 h (-0.32 doublings)
+  50/80 horizon ratio at ECI 169.07 (second calibration): 5.654
+  driver software conversion error: sqrt(0.521^2 + (0.043 x 11.25 = 0.484)^2) = 0.711 doublings
+
+== 3. Lab effects on the second calibration (mean residual of the pairs, doublings)
+  p80: Anthropic +0.04 +- 0.17 (8); Google DeepMind +0.07 (2); OpenAI -0.05 +- 0.15 (10)
+  p50: Anthropic +0.26 +- 0.11 (8); Google DeepMind -0.31 (2); OpenAI -0.14 +- 0.11 (10)
+
+== 4. The KPI (horizon-80-blended-v2) and its parts, pace.py's fit, as of 2026-11-06
+  window 2025-06-05..2026-09-22, halves split 2026-01-28
+  horizon-80-blended-v2        latest   1.907 h  all  2.86 mo [2.66-3.08]   n=17  first half  3.04 mo [2.36-4.28]   n=8  second half  2.51 mo [2.20-2.93]   n=10
+  horizon-80-software-eci-v2   latest   9.000 h  all  3.42 mo [3.10-3.80]   n=12  first half  3.55 mo [2.42-6.69]   n=6  second half  3.55 mo [2.72-5.11]   n=7
+  horizon-80-remote-rli        latest   0.404 h  all  2.55 mo [2.23-2.98]   n=11  first half  2.17 mo [1.49-4.02]   n=4  second half  2.10 mo [1.65-2.89]   n=8
+  horizon-80-blended           latest   2.130 h  all  2.77 mo [2.59-2.99]   n=17  first half  2.96 mo [2.30-4.15]   n=8  second half  2.45 mo [2.15-2.85]   n=10
+  eci-frontier-by-release: 1.410 ECI points per month since 2025-06-10; / 4.803 points per doubling = 3.41 months per doubling
+  blend halves vs the RLI curve's slope BETA (the remote side re-converted; software unchanged):
+    BETA 0.5: all  2.61 mo [2.43-2.81]   n=17  first  2.74 mo [2.13-3.82]   n=8  second  2.29 mo [1.99-2.68]   n=10
+    BETA 0.6: all  2.85 mo [2.66-3.08]   n=17  first  3.04 mo [2.36-4.25]   n=8  second  2.51 mo [2.20-2.93]   n=10
+    BETA 0.7: all  3.05 mo [2.85-3.29]   n=17  first  3.28 mo [2.55-4.61]   n=8  second  2.69 mo [2.36-3.13]   n=10
+
+== 5. The task-horizon driver's inputs (its fit: OLS of log2 on decimal years)
+  anchor 2026-09-22: software (datetime.date(2026, 9, 3), 9.0), remote (datetime.date(2026, 9, 22), 0.404), blend (datetime.date(2026, 9, 22), 1.907)
+  software (from 2024-10-15)   2024-10-15..2026-09-03: 3.605 months per doubling, R^2 0.982, n=14; p10 at the audited ratio 2.53/3.45: 2.64
+  remote work (all)            2025-06-05..2026-09-22: 2.550 months per doubling, R^2 0.965, n=11; p10 at the audited ratio 2.53/3.45: 1.87
+  blend                        2025-06-05..2026-09-22: 2.859 months per doubling, R^2 0.983, n=17; p10 at the audited ratio 2.53/3.45: 2.10
+  first calibration, same window: 3.381 months (as of 2026-10-16: 3.755 over 2024-10-15..2026-09-22)
+
+== 6. Cross-checks on the second calibration
+  horizon-80-gap-swe-marathon-v2:
+    2026-05,2.05,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 1 model(s) within 5 ECI points of the ECI frontier as of 2026-05-31: Claude Opus 4.8 (ECI 159.89, 9.94 h vs 2.39 h)
+    2026-06,1.37,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 2 model(s) within 5 ECI points of the ECI frontier as of 2026-06-30: Claude Fable 5 (ECI 164.19, 7.17 h vs 4.45 h), Claude Opus 4.
+    2026-07,0.87,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 3 model(s) within 5 ECI points of the ECI frontier as of 2026-07-31: Claude Opus 5 (ECI 164.45, 4.19 h vs 4.62 h), Claude Fable 5 
+    2026-08,0.87,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 3 model(s) within 5 ECI points of the ECI frontier as of 2026-08-31: Claude Opus 5 (ECI 164.45, 4.19 h vs 4.62 h), Claude Fable 5 
+    2026-09,-0.14,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 8 model(s) within 5 ECI points of the ECI frontier as of 2026-09-30: GPT-6 Astra (ECI 169.07, 5.74 h vs 9.00 h), GPT-6.1 Sol (ECI
+    2026-10,-0.14,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 8 model(s) within 5 ECI points of the ECI frontier as of 2026-10-31: GPT-6 Astra (ECI 169.07, 5.74 h vs 9.00 h), GPT-6.1 Sol (ECI
+    2026-11,-0.14,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 8 model(s) within 5 ECI points of the ECI frontier as of 2026-11-06: GPT-6 Astra (ECI 169.07, 5.74 h vs 9.00 h), GPT-6.1 Sol (ECI
+  horizon-80-gap-metr-v2:
+    2025-10,0.29,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 2 model(s) within 5 ECI points of the ECI frontier as of 2025-10-31: gpt_5_2025_08_07_inspect (ECI 150.00, 0.64 h vs 0.57 h), o3_i
+    2025-11,0.12,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 3 model(s) within 5 ECI points of the ECI frontier as of 2025-11-30: gemini_3_pro (ECI 152.88, 0.90 h vs 0.87 h), claude_opus_4_5_
+    2025-12,0.04,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 2 model(s) within 5 ECI points of the ECI frontier as of 2025-12-31: gpt_5_2 (ECI 154.42, 1.10 h vs 1.09 h), gemini_3_pro (ECI 152
+    2026-01,0.04,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 2 model(s) within 5 ECI points of the ECI frontier as of 2026-01-31: gpt_5_2 (ECI 154.42, 1.10 h vs 1.09 h), gemini_3_pro (ECI 152
+    2026-02,-0.03,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 4 model(s) within 5 ECI points of the ECI frontier as of 2026-02-28: claude_opus_4_6_inspect (ECI 156.30, 1.16 h vs 1.42 h), gemi
+    2026-03,-0.40,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 3 model(s) within 5 ECI points of the ECI frontier as of 2026-03-31: gpt_5_4 (ECI 157.82, 0.90 h vs 1.77 h), claude_opus_4_6_insp
+    2026-04,-0.98,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 1 model(s) within 5 ECI points of the ECI frontier as of 2026-04-30: gpt_5_4 (ECI 157.82, 0.90 h vs 1.77 h)
+    2026-05,-0.98,collector,2026-11-06,mean of log2(measured / ECI-converted 80% horizon) over 1 model(s) within 5 ECI points of the ECI frontier as of 2026-05-31: gpt_5_4 (ECI 157.82, 0.90 h vs 1.77 h)
+  SWE-Marathon, 8 models within 5 points of the frontier: mean gap -0.14, sd 0.58; slope 0.054 doublings per ECI point (the conversion: 0.208)
+  METR's last 80% point: claude_mythos_preview_early_inspect 2026-04-07 3.10 h; at 4.2 months per doubling -> 7.7 h by 2026-09-22 (converted: 9.000 h)
+
+== 7. The released ECI frontier around 2025-10-07 (METR's AECI break), ECI points per year
+  2026-11-03 all labs   before  17.6 (n= 9)  after  17.5 (n= 8)  ratio 0.99
+  2026-11-03 Anthropic  before  13.2 (n= 6)  after  21.3 (n= 8)  ratio 1.61
+  2026-11-03 OpenAI     before  17.4 (n= 7)  after  19.6 (n= 5)  ratio 1.12
+  2026-11-05 all labs   before  18.3 (n= 9)  after  17.4 (n= 9)  ratio 0.95
+  2026-11-05 Anthropic  before  13.9 (n= 6)  after  19.8 (n= 8)  ratio 1.43
+  2026-11-05 OpenAI     before  18.4 (n= 7)  after  17.0 (n= 6)  ratio 0.93
+
+== 8. GDPx v1.0 (SemiAnalysis, updatedAt 2026-11-01) against ECI
+  Claude Opus 5.5            GDPx  12.0  without cyber/bio/alignment  11.7  ECI 168.36
+  Gemini 4 Carbon            GDPx  10.9  without cyber/bio/alignment   9.2  ECI -
+  GPT-6 Astra                GDPx   9.6  without cyber/bio/alignment  11.8  ECI 169.07
+  Muse Wonder Full           GDPx   9.0  without cyber/bio/alignment   6.2  ECI -
+  Claude Fable 5.1           GDPx   8.5  without cyber/bio/alignment   8.6  ECI 166.9
+  GPT 6.1 Terra              GDPx   8.5  without cyber/bio/alignment   9.9  ECI 167.82
+  GPT 6.1 Sol                GDPx   8.4  without cyber/bio/alignment  10.6  ECI 168.94
+  Claude Sonnet 5.5          GDPx   8.2  without cyber/bio/alignment   9.7  ECI 166.24
+  Gemini 4 Argon             GDPx   7.3  without cyber/bio/alignment   5.4  ECI 166.45
+  Muse Wonder                GDPx   6.8  without cyber/bio/alignment   4.0  ECI 162.02
+  DeepSeek 4.1 Flash 1017    GDPx   5.4  without cyber/bio/alignment   3.7  ECI 159.31
+  GPT-6 Luna                 GDPx   5.1  without cyber/bio/alignment   2.7  ECI 156.68
+  Claude Haiku 5.5           GDPx   4.9  without cyber/bio/alignment   4.5  ECI 160.22
+  MiniMax M3.1 Flash         GDPx   4.0  without cyber/bio/alignment   3.6  ECI -
+  Grok 4.7                   GDPx   3.9  without cyber/bio/alignment   2.4  ECI 156.07
+  Kimi K3                    GDPx   3.7  without cyber/bio/alignment   3.1  ECI 158.51
+  Qwen 3.8 Max               GDPx   3.5  without cyber/bio/alignment   3.2  ECI 157.43
+  GLM 5.3                    GDPx   2.7  without cyber/bio/alignment   2.8  ECI 156.91
+  Inkling                    GDPx   2.3  without cyber/bio/alignment   2.1  ECI 148.39
+  Muse Spark Open            GDPx   1.7  without cyber/bio/alignment   0.6  ECI 155.42
+  all 11 domains: 17 models with an ECI; Spearman 0.922, Pearson 0.911; log-odds slope 0.087 per ECI point = odds x2 every 8.0 points
+  without cyber/bio/alignment: 17 models with an ECI; Spearman 0.983, Pearson 0.900; log-odds slope 0.118 per ECI point = odds x2 every 5.9 points
+  METR's logistic at the conversion's slope: odds x1.82 (BETA 0.6) per 4.80 ECI points = x2 every 5.5 points on a fixed task set
+  RLI overlap: Claude Opus 5.5 GDPx 12.0 / RLI 21.2%, GPT-6 Astra GDPx 9.6 / RLI 20.8%, Claude Fable 5.1 GDPx 8.5 / RLI 17.9%, Gemini 4 Argon GDPx 7.3 / RLI 17.1%
+
+== 9. UK AISI's cyber 80% horizons (../2026-10-18-aisi-cyber) on the Bayesian ECI and the second calibration
+  all with an ECI (8): 0.213 +- 0.030 doublings per ECI point = x2 every 4.7 points (the conversion: 0.208, x2 every 4.80)
+  without GPT-5.5 (7): 0.166 +- 0.028 doublings per ECI point = x2 every 6.0 points (the conversion: 0.208, x2 every 4.80)
+  level, AISI minus converted (doublings): o1 -0.79, Claude 3.7 Sonnet -0.57, Claude Opus 4 -0.52, GPT-5 -1.79, Claude Sonnet 4.5 -0.60, Claude Opus 4.5 -0.89, Claude Opus 4.6 -1.11, GPT-5.5 +0.02; mean -0.78
+  if only the slope beyond the top pair (157.82) were 0.166: today's horizon x1.39 too high

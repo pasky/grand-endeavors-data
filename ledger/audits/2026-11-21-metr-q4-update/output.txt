@@ -1,0 +1,101 @@
+== 1. MCI against ECI (models METR scored that have an ECI score)
+  no ECI score: ['GPT-5.1-Codex-Max', 'GPT-5.3-Codex', 'Claude Mythos Preview (early)']
+  MCI = -2695.9 + 21.13 x ECI over 27 models: R^2 0.986, residual sd 34.9 MCI = 1.65 ECI points
+  Spearman 0.995
+    Claude 3 Opus                  2024-03-04   ECI  125.59  MCI   -84.5  residual -1.99 ECI points
+    GPT-4 Turbo                    2024-04-09   ECI  125.82  MCI  -105.6  residual -3.22 ECI points
+    GPT-4o                         2024-05-13 F ECI  128.13  MCI     0.0  residual -0.53 ECI points
+    Claude 3.5 Sonnet (Old)        2024-06-20 F ECI  130.00  MCI    70.6  residual +0.94 ECI points
+    o1-preview                     2024-09-12 F ECI  133.58  MCI   140.2  residual +0.65 ECI points
+    Claude 3.5 Sonnet (New)        2024-10-22 F ECI  133.36  MCI   192.0  residual +3.33 ECI points
+    o1                             2024-12-05 F ECI  141.16  MCI   237.4  residual -2.32 ECI points
+    Claude 3.7 Sonnet              2025-02-24 F ECI  141.03  MCI   310.0  residual +1.24 ECI points
+    o3                             2025-04-16 F ECI  147.02  MCI   417.3  residual +0.33 ECI points
+    Claude Opus 4                  2025-05-22   ECI  142.85  MCI   392.7  residual +3.33 ECI points
+    Claude Opus 4.1                2025-08-05   ECI  144.76  MCI   398.5  residual +1.70 ECI points
+    GPT-5                          2025-08-07 F ECI  150.00  MCI   478.6  residual +0.25 ECI points
+    Gemini 3 Pro                   2025-11-18 F ECI  153.04  MCI   490.5  residual -2.23 ECI points
+    Claude Opus 4.5                2025-11-24 F ECI  151.87  MCI   533.3  residual +0.97 ECI points
+    GPT-5.2                        2025-12-11 F ECI  154.53  MCI   551.5  residual -0.83 ECI points
+    Claude Opus 4.6                2026-02-05 F ECI  156.33  MCI   633.0  residual +1.23 ECI points
+    Gemini 3.1 Pro                 2026-02-19   ECI  156.25  MCI   568.9  residual -1.72 ECI points
+    GPT-5.4                        2026-03-05   ECI  157.89  MCI   593.2  residual -2.21 ECI points
+    Claude Opus 4.7                2026-04-16   ECI  157.49  MCI   631.2  residual -0.01 ECI points
+    GPT-5.5                        2026-04-23 F ECI  160.19  MCI   705.7  residual +0.81 ECI points
+    Claude Opus 4.8                2026-05-28 F ECI  159.90  MCI   708.6  residual +1.24 ECI points
+    Claude Fable 5                 2026-06-09 F ECI  164.18  MCI   778.7  residual +0.28 ECI points
+    GPT-5.6 Sol                    2026-07-09   ECI  163.02  MCI   738.3  residual -0.48 ECI points
+    Claude Opus 5                  2026-07-24 F ECI  164.72  MCI   796.2  residual +0.57 ECI points
+    Claude Fable 5.1               2026-09-01 F ECI  167.06  MCI   839.1  residual +0.26 ECI points
+    GPT-6 Astra                    2026-09-03 F ECI  169.21  MCI   859.0  residual -0.95 ECI points
+    Claude Opus 5.5                2026-09-22   ECI  168.67  MCI   854.1  residual -0.64 ECI points
+
+== 2. Frontier pace before / after 2025-10-07 (OLS on release date, METR's frontier flags)
+  MCI                      before  392.6/yr (n= 8)  after  419.8/yr (n=11)  ratio 1.07
+  ECI of the same models   before   18.6/yr (n= 8)  after   19.1/yr (n=10)  ratio 1.02
+  METR's own frontier trend 2024-05-13..2026-09-22: 28.9 MCI points per month [23.4-34.8]
+
+== 3. METR's measured horizons against the ECI conversion (gap = log2(measured / converted), doublings)
+  TH1.1 + TH2 (all 36 new tasks), 50% horizons; METR's frontier trend 2024-05-13..2026-09-03: 3.61 months per doubling [2.08-4.94]
+    GPT-4o               ECI  128.13  METR   0.12 h  converted   0.13 h  gap -0.10
+    o1                   ECI  141.16  METR   0.59 h  converted   0.86 h  gap -0.54
+    GPT-5                ECI  150.00  METR   3.01 h  converted   3.12 h  gap -0.05
+    Claude Opus 4.5      ECI  151.87  METR   4.59 h  converted   4.10 h  gap +0.16
+    Claude Opus 4.6      ECI  156.33  METR   6.40 h  converted   7.88 h  gap -0.30
+    GPT-5.4              ECI  157.89  METR   5.94 h  converted   9.90 h  gap -0.74
+    Claude Opus 4.7      ECI  157.49  METR   8.38 h  converted   9.34 h  gap -0.16
+    GPT-5.5              ECI  160.19  METR  11.07 h  converted  13.87 h  gap -0.32
+    Claude Opus 4.8      ECI  159.90  METR  11.84 h  converted  13.29 h  gap -0.17
+    Claude Fable 5       ECI  164.18  METR  15.58 h  converted  24.87 h  gap -0.67
+    GPT-5.6 Sol          ECI  163.02  METR  11.94 h  converted  20.99 h  gap -0.81
+    Claude Opus 5        ECI  164.72  METR  19.91 h  converted  26.92 h  gap -0.43
+    Claude Fable 5.1     ECI  167.06  METR  30.21 h  converted  37.91 h  gap -0.33
+    GPT-6 Astra          ECI  169.21  METR  40.27 h  converted  51.94 h  gap -0.37
+    Claude Opus 5.5      ECI  168.67  METR  38.96 h  converted  47.99 h  gap -0.30
+    slope 0.203 doublings per ECI point (the conversion: 0.211), R^2 0.988; mean gap -0.34; beyond the top calibration pair (157.82): -0.46 over 9 models
+  TH1.1 + TH2 verifiable (logistic fits, 50% and 80%)
+    GPT-4o             ECI  128.13  h50     0.13 h (gap +0.02)  h80   0.02 h (gap -0.03)  in range True
+    o1                 ECI  141.16  h50     0.70 h (gap -0.29)  h80   0.13 h (gap -0.31)  in range True
+    GPT-5              ECI  150.00  h50     3.66 h (gap +0.23)  h80   0.87 h (gap +0.60)  in range True
+    Claude Opus 4.5    ECI  151.87  h50     5.40 h (gap +0.40)  h80   1.10 h (gap +0.55)  in range True
+    Claude Opus 4.6    ECI  156.33  h50     7.69 h (gap -0.04)  h80   1.00 h (gap -0.51)  in range True
+    GPT-5.4            ECI  157.89  h50     5.65 h (gap -0.81)  h80   1.15 h (gap -0.64)  in range True
+    Claude Opus 4.7    ECI  157.49  h50     8.83 h (gap -0.08)  h80   1.56 h (gap -0.12)  in range True
+    GPT-5.5            ECI  160.19  h50    11.08 h (gap -0.32)  h80   2.60 h (gap +0.06)  in range True
+    Claude Opus 4.8    ECI  159.90  h50    10.22 h (gap -0.38)  h80   1.74 h (gap -0.47)  in range True
+    Claude Fable 5     ECI  164.18  h50    13.55 h (gap -0.88)  h80   3.58 h (gap -0.31)  in range True
+    GPT-5.6 Sol        ECI  163.02  h50    12.69 h (gap -0.73)  h80   2.84 h (gap -0.41)  in range True
+    Claude Opus 5      ECI  164.72  h50    20.22 h (gap -0.41)  h80   4.70 h (gap -0.03)  in range True
+    Claude Fable 5.1   ECI  167.06  h50    33.97 h (gap -0.16)  h80   6.96 h (gap +0.05)  in range True
+    GPT-6 Astra        ECI  169.21  h50    58.36 h (gap +0.17)  h80   7.20 h (gap -0.35)  in range True
+    Claude Opus 5.5    ECI  168.67  h50    48.42 h (gap +0.01)  h80   7.05 h (gap -0.27)  in range True
+    p50, 15 fits in task range: slope 0.203 doublings per ECI point (the conversion: 0.211), R^2 0.974; mean gap -0.22; beyond 157.82: -0.39 over 9 (sd 0.36)
+    p80, 15 fits in task range: slope 0.200 doublings per ECI point (the conversion: 0.208), R^2 0.976; mean gap -0.15; beyond 157.82: -0.26 over 9 (sd 0.24)
+  TH1.1 alone (logistic fits; the frontier saturates it: 'in range' false)
+    GPT-4o             ECI  128.13  h50     0.14 h (gap +0.17)  h80   0.02 h (gap -0.02)  in range True
+    Claude 3.5 Sonnet (Old) ECI  130.00  h50     0.25 h (gap +0.57)  h80   0.04 h (gap +0.19)  in range True
+    o1-preview         ECI  133.58  h50     0.41 h (gap +0.53)  h80   0.08 h (gap +0.48)  in range True
+    Claude 3.5 Sonnet (New) ECI  133.36  h50     0.35 h (gap +0.36)  h80   0.04 h (gap -0.36)  in range True
+    o1                 ECI  141.16  h50     0.97 h (gap +0.18)  h80   0.15 h (gap -0.09)  in range True
+    Claude 3.7 Sonnet  ECI  141.03  h50     1.46 h (gap +0.80)  h80   0.20 h (gap +0.38)  in range True
+    o3                 ECI  147.02  h50     2.18 h (gap +0.11)  h80   0.60 h (gap +0.68)  in range True
+    Claude Opus 4      ECI  142.85  h50     2.65 h (gap +1.27)  h80   0.46 h (gap +1.17)  in range True
+    Claude Opus 4.1    ECI  144.76  h50     2.87 h (gap +0.99)  h80   0.61 h (gap +1.17)  in range True
+    GPT-5              ECI  150.00  h50     5.29 h (gap +0.76)  h80   0.86 h (gap +0.58)  in range True
+    Gemini 3 Pro       ECI  153.04  h50     6.06 h (gap +0.32)  h80   1.16 h (gap +0.38)  in range True
+    Claude Opus 4.5    ECI  151.87  h50     8.02 h (gap +0.97)  h80   1.23 h (gap +0.71)  in range True
+    GPT-5.2            ECI  154.53  h50    10.53 h (gap +0.80)  h80   2.26 h (gap +1.04)  in range True
+    Claude Opus 4.6    ECI  156.33  h50    39.32 h (gap +2.32)  h80   1.45 h (gap +0.02)  in range False
+    Gemini 3.1 Pro     ECI  156.25  h50     8.05 h (gap +0.05)  h80   1.86 h (gap +0.39)  in range True
+    GPT-5.4            ECI  157.89  h50    19.77 h (gap +1.00)  h80   2.00 h (gap +0.16)  in range True
+    Claude Opus 4.7    ECI  157.49  h50    71.32 h (gap +2.93)  h80   3.65 h (gap +1.11)  in range False
+    GPT-5.5            ECI  160.19  h50   102.71 h (gap +2.89)  h80   4.91 h (gap +0.98)  in range False
+    Claude Opus 4.8    ECI  159.90  h50   730.47 h (gap +5.78)  h80  11.04 h (gap +2.20)  in range False
+    Claude Fable 5     ECI  164.18  h50   417.59 h (gap +4.07)  h80  19.61 h (gap +2.14)  in range False
+    GPT-5.6 Sol        ECI  163.02  h50    99.67 h (gap +2.25)  h80   6.72 h (gap +0.84)  in range False
+    Claude Opus 5      ECI  164.72  h50   444.09 h (gap +4.04)  h80  22.01 h (gap +2.20)  in range False
+    Claude Fable 5.1   ECI  167.06  h50  3521.02 h (gap +6.54)  h80  86.56 h (gap +3.68)  in range False
+    GPT-6 Astra        ECI  169.21  h50   335.79 h (gap +2.69)  h80  21.63 h (gap +1.24)  in range False
+    Claude Opus 5.5    ECI  168.67  h50  1693.87 h (gap +5.14)  h80  32.77 h (gap +1.95)  in range False
+    p50, 15 fits in task range: slope 0.220 doublings per ECI point (the conversion: 0.211), R^2 0.971; mean gap +0.59
+    p80, 15 fits in task range: slope 0.227 doublings per ECI point (the conversion: 0.208), R^2 0.966; mean gap +0.46
