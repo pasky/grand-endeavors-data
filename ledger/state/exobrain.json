@@ -90,6 +90,28 @@
    "staged_events": 77,
    "spec_commit": "2419b5c22213297bbae1457f4c0740b62c6b1a21",
    "pi": "1.10.0"
+  },
+  {
+   "run": "20261224T152406Z",
+   "since": "2026-12-07",
+   "until": "2026-12-23",
+   "items": [
+    "kpi",
+    "milestone:the-ambient-default",
+    "milestone:the-silent-prompt",
+    "milestone:the-speed-of-thought",
+    "milestone:total-recall",
+    "milestone:the-write-path",
+    "challenge:the-cognitive-bottleneck",
+    "challenge:always-on-intelligence",
+    "challenge:great-io-ux",
+    "challenge:social-license",
+    "challenge:deskilling-and-agency",
+    "beyond"
+   ],
+   "staged_events": 94,
+   "spec_commit": "b491300e5eb3948b55edf49d34cc35ed60914e11",
+   "pi": "1.10.0"
   }
  ]
 }
