@@ -2,7 +2,7 @@
 
 Auditors (openai-codex/gpt-6.3-astra:high) listed each section's most significant stories before they opened the ledger, then
 matched them against it after the 2026-12-23 gather's first pass (made by hand; gather/coverage.sh repeats it; exobrain not audited).
-They use the same search engine as intake: read the recall as an upper bound.
+This is recall against the auditors' sample, not of all news: they use the same search engine as intake.
 
 | Section | Major found | Notable found | Partly | Missing |
 |---|---|---|---|---|
