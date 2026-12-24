@@ -107,6 +107,27 @@
    "staged_events": 162,
    "spec_commit": "2419b5c22213297bbae1457f4c0740b62c6b1a21",
    "pi": "1.10.0"
+  },
+  {
+   "run": "20261224T152407Z",
+   "since": "2026-12-07",
+   "until": "2026-12-23",
+   "items": [
+    "kpi",
+    "milestone:taming-cancer",
+    "milestone:precise-screening",
+    "milestone:unbroken-mind",
+    "milestone:the-long-middle-age",
+    "challenge:causal-model-of-aging",
+    "challenge:predictive-biomarkers",
+    "challenge:safe-in-vivo-rejuvenation",
+    "challenge:programmable-immunity",
+    "challenge:brain-preservation",
+    "beyond"
+   ],
+   "staged_events": 124,
+   "spec_commit": "b491300e5eb3948b55edf49d34cc35ed60914e11",
+   "pi": "1.10.0"
   }
  ]
 }
