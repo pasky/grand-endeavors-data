@@ -171,6 +171,17 @@
    "staged_events": 163,
    "spec_commit": "2419b5c22213297bbae1457f4c0740b62c6b1a21",
    "pi": "1.10.0"
+  },
+  {
+   "run": "20261224T141251Z",
+   "since": "2026-07-01",
+   "until": "2026-12-23",
+   "items": [
+    "kpi"
+   ],
+   "staged_events": 2,
+   "spec_commit": "0c456f170ae42d7d27837a045ad6b218101af988",
+   "pi": "1.10.0"
   }
  ]
 }
