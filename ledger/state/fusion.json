@@ -98,6 +98,23 @@
    "staged_events": 69,
    "spec_commit": "2419b5c22213297bbae1457f4c0740b62c6b1a21",
    "pi": "1.10.0"
+  },
+  {
+   "run": "20261224T152406Z",
+   "since": "2026-12-07",
+   "until": "2026-12-23",
+   "items": [
+    "kpi",
+    "milestone:the-first-watt",
+    "milestone:grid-parity",
+    "challenge:d-t-fusion",
+    "challenge:aneutronic-fusion",
+    "challenge:deep-geothermal",
+    "beyond"
+   ],
+   "staged_events": 43,
+   "spec_commit": "b491300e5eb3948b55edf49d34cc35ed60914e11",
+   "pi": "1.10.0"
   }
  ]
 }
