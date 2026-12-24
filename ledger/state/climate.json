@@ -112,6 +112,24 @@
    "staged_events": 122,
    "spec_commit": "2419b5c22213297bbae1457f4c0740b62c6b1a21",
    "pi": "1.10.0"
+  },
+  {
+   "run": "20261224T152407Z",
+   "since": "2026-12-07",
+   "until": "2026-12-23",
+   "items": [
+    "kpi",
+    "milestone:the-bend",
+    "milestone:the-balance",
+    "milestone:the-ceiling",
+    "challenge:net-zero-transition",
+    "challenge:permanent-removal",
+    "challenge:sunlight-management",
+    "beyond"
+   ],
+   "staged_events": 104,
+   "spec_commit": "b491300e5eb3948b55edf49d34cc35ed60914e11",
+   "pi": "1.10.0"
   }
  ],
  "items": {
