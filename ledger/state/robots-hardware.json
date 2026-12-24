@@ -182,6 +182,26 @@
    "staged_events": 2,
    "spec_commit": "0c456f170ae42d7d27837a045ad6b218101af988",
    "pi": "1.10.0"
+  },
+  {
+   "run": "20261224T152406Z",
+   "since": "2026-12-07",
+   "until": "2026-12-23",
+   "items": [
+    "kpi",
+    "milestone:robotaxi-saturation",
+    "milestone:the-wozniak-test",
+    "milestone:the-fukushima-test",
+    "milestone:the-blue-collar-shift",
+    "milestone:the-dark-line",
+    "challenge:dexterous-manipulation",
+    "challenge:generalization",
+    "challenge:power-efficiency-cost",
+    "beyond"
+   ],
+   "staged_events": 83,
+   "spec_commit": "b491300e5eb3948b55edf49d34cc35ed60914e11",
+   "pi": "1.10.0"
   }
  ]
 }
